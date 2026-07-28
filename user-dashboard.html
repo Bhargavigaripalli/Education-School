@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Member Dashboard | Stackly Academy</title>
+  <meta name="description" content="Manage your active preparatory courses, check credit progress, and schedule counselor consultations.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/dashboards.css">
+  <style>
+    /* Custom style overrides for specific content elements */
+    .dashboard-header-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #152A4A 100%);
+      padding: var(--spacing-lg);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: var(--spacing-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .stats-card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+    }
+    
+    .dashboard-stats-card {
+      padding: var(--spacing-md);
+      text-align: left;
+    }
+    .dashboard-stats-card h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+    .dashboard-stats-card p {
+      font-size: 0.8rem;
+      color: var(--slate-400);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .dashboard-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .course-progress-card {
+      display: grid;
+      grid-template-columns: 100px 1fr 150px;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-sm);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-md);
+    }
+    .course-progress-card img {
+      width: 100px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+    
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      border-radius: 4px;
+    }
+
+    /* Course register list inside dashboard */
+    .register-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-md);
+    }
+    .register-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .register-card-img {
+      height: 140px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .register-card-content {
+      padding: var(--spacing-sm);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    
+    @media (max-width: 992px) {
+      .stats-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .course-progress-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .course-progress-card img {
+        margin: 0 auto;
+      }
+      .register-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body style="background-color: var(--bg-dark);">
+
+  <div class="dashboard-container">
+    <!-- Mobile top bar header -->
+    <div class="dashboard-mobile-bar">
+      <a href="index.html" class="logo" aria-label="Stackly Home">
+        <img class="logo-img" src="images/stackly-logo.webp" alt="Stackly Logo">
+      </a>
+      <button class="sidebar-toggle-btn" aria-label="Toggle Dashboard Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+    </div>
+
+    <!-- Sidebar Layout panel -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo" aria-label="Stackly Home">
+          <img class="logo-img" src="images/stackly-logo.webp" alt="Stackly Logo">
+        </a>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="sidebar-item">
+          <a href="#" data-tab="user-tab-dashboard" class="sidebar-link active">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="#" data-tab="user-tab-register" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            Register Courses
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="#" data-tab="user-tab-consult" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+            Advisor Consult
+          </a>
+        </li>
+        <li class="sidebar-item" style="margin-top: auto;">
+          <a href="#" onclick="logoutUser()" class="sidebar-link" style="color: #EF4444;">
+            <svg viewBox="0 0 24 24" style="fill: #EF4444;"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+            Sign Out
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-user-badge">
+        <img class="sidebar-user-avatar" src="images/faculty/faculty-1_11zon.webp" alt="User Profile Image">
+        <div class="sidebar-user-name">
+          <h5>Aditi Roy</h5>
+          <p>Prep Pathway: AP STEM</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Board -->
+    <main class="dashboard-main">
+      
+      <!-- PANEL 1: Dashboard Overview -->
+      <div class="dashboard-tab-panel" id="user-tab-dashboard" style="display: block;">
+        <!-- Welcome Header Banner -->
+        <div class="dashboard-header-banner">
+          <div>
+            <span style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Stackly Student Portal</span>
+            <h1 style="color: var(--white); font-family: var(--font-serif); font-size: 2.2rem; margin-top: 5px;">Welcome Back, Aditi Roy</h1>
+            <p style="color: var(--slate-300); margin: 5px 0 0;">Prep Pathway: AP Certified STEM Track | Massachusetts</p>
+          </div>
+          <div style="background: rgba(255,255,255,0.06); padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.1); text-align: center;">
+            <span style="font-size: 0.7rem; color: var(--slate-400); text-transform: uppercase;">Portal Status</span>
+            <div style="color: #10B981; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 0.35rem; margin-top: 2px;">
+              <span style="width: 8px; height: 8px; background: #10B981; border-radius: 50%;"></span> Active
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Card Grid -->
+        <div class="stats-card-grid">
+          <div class="glass-card dashboard-stats-card">
+            <h3>84</h3>
+            <p>Total Credits</p>
+          </div>
+          <div class="glass-card dashboard-stats-card">
+            <h3>3.92</h3>
+            <p>Active Cumulative GPA</p>
+          </div>
+          <div class="glass-card dashboard-stats-card">
+            <h3>AP-STEM</h3>
+            <p>Enrollment Pathway</p>
+          </div>
+          <div class="glass-card dashboard-stats-card">
+            <h3>2</h3>
+            <p>Assigned Advisors</p>
+          </div>
+        </div>
+
+        <!-- Enrolled Courses -->
+        <div style="margin-bottom: var(--spacing-xl);">
+          <h2 class="dashboard-section-title">
+            <span>Active Course Enrollments</span>
+            <span style="font-size: 0.85rem; color: var(--secondary); font-family: var(--font-sans); font-weight: 600;">3 Active Courses</span>
+          </h2>
+          
+          <div class="course-progress-card">
+            <img src="images/courses/calculus_11zon.webp" alt="AP Calculus BC">
+            <div>
+              <h4 style="color: var(--white); font-size: 1rem; margin-bottom: 2px;">Advanced Placement (AP) Calculus BC</h4>
+              <p style="color: var(--slate-400); font-size: 0.8rem; margin: 0;">STEM Division • Dr. Evelyn Marcus</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 88%;"></div>
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <span style="color: var(--secondary); font-weight: 700; font-size: 1.1rem;">88%</span>
+              <p style="color: var(--slate-500); font-size: 0.75rem; margin: 0;">12/15 Lectures Done</p>
+            </div>
+          </div>
+
+          <div class="course-progress-card">
+            <img src="images/courses/ai-python_11zon.webp" alt="AI Python">
+            <div>
+              <h4 style="color: var(--white); font-size: 1rem; margin-bottom: 2px;">Introduction to Artificial Intelligence & Python</h4>
+              <p style="color: var(--slate-400); font-size: 0.8rem; margin: 0;">STEM Division • Prof. Alan Vance</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 94%;"></div>
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <span style="color: var(--secondary); font-weight: 700; font-size: 1.1rem;">94%</span>
+              <p style="color: var(--slate-500); font-size: 0.75rem; margin: 0;">18/20 Lectures Done</p>
+            </div>
+          </div>
+
+          <div class="course-progress-card">
+            <img src="images/courses/creative-writing_11zon.webp" alt="Creative Writing">
+            <div>
+              <h4 style="color: var(--white); font-size: 1rem; margin-bottom: 2px;">Creative Writing Workshop & Literary Analysis</h4>
+              <p style="color: var(--slate-400); font-size: 0.8rem; margin: 0;">Arts Division • Sarah Jenkins, MFA</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 72%;"></div>
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <span style="color: var(--secondary); font-weight: 700; font-size: 1.1rem;">72%</span>
+              <p style="color: var(--slate-500); font-size: 0.75rem; margin: 0;">9/12 Lectures Done</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Counselor Consultations and Wishlist -->
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--spacing-lg);">
+          <div>
+            <h2 class="dashboard-section-title">Academic Counselors</h2>
+            <div class="glass-card" style="padding: var(--spacing-md);">
+              <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <img src="images/faculty/faculty-1_11zon.webp" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;" alt="Dr. Marcus">
+                <div>
+                  <h4 style="color: var(--white); font-size: 0.95rem; margin: 0;">Dr. Evelyn Marcus</h4>
+                  <p style="color: var(--slate-400); font-size: 0.75rem; margin: 0;">STEM Lead Advisor • booked: July 30, 2026</p>
+                </div>
+                <a href="404.html" class="btn btn-outline btn-sm 404-btn" style="margin-left: auto; padding: 0.35rem 0.75rem;">Reschedule</a>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="images/faculty/faculty-4_11zon.webp" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;" alt="Dean Sterling">
+                <div>
+                  <h4 style="color: var(--white); font-size: 0.95rem; margin: 0;">Dean Richard Sterling</h4>
+                  <p style="color: var(--slate-400); font-size: 0.75rem; margin: 0;">Admissions Advisor • booked: Aug 05, 2026</p>
+                </div>
+                <a href="404.html" class="btn btn-outline btn-sm 404-btn" style="margin-left: auto; padding: 0.35rem 0.75rem;">Join Office</a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="dashboard-section-title">Saved Course Catalog</h2>
+            <div class="glass-card" style="padding: var(--spacing-md); text-align: center;">
+              <svg viewBox="0 0 24 24" style="width: 40px; height: 40px; fill: var(--secondary); margin-bottom: var(--spacing-xs);"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <h4 style="color: var(--white); font-size: 0.95rem; margin-bottom: 2px;">Your Wishlist</h4>
+              <p style="color: var(--slate-400); font-size: 0.8rem; margin-bottom: var(--spacing-sm);">Quick access to course syllabus charts and fees.</p>
+              <a href="404.html" class="btn btn-secondary btn-sm btn-shimmer 404-btn" style="display: block;">Manage Favorites</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Register Courses Tab -->
+      <div class="dashboard-tab-panel" id="user-tab-register" style="display: none;">
+        <div class="dashboard-header-banner">
+          <div>
+            <span style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Stackly Academy Admissions</span>
+            <h1 style="color: var(--white); font-family: var(--font-serif); font-size: 2.2rem; margin-top: 5px;">Register Preparatory Courses</h1>
+            <p style="color: var(--slate-300); margin: 5px 0 0;">Browse accredited syllabus courses and enroll directly to build credentials.</p>
+          </div>
+        </div>
+
+        <h2 class="dashboard-section-title">STEM & Business Core Courses</h2>
+        
+        <div class="register-grid">
+          <div class="register-card">
+            <img class="register-card-img" src="images/courses/ap-chemistry_11zon.webp" alt="AP Chemistry">
+            <div class="register-card-content">
+              <h4 style="color: var(--white); font-size: 1rem; margin-bottom: 4px;">AP Chemistry & Molecular Science</h4>
+              <p style="color: var(--slate-400); font-size: 0.8rem; margin-bottom: var(--spacing-sm);">32 Credits • Mapped to AP Exams syllabus core.</p>
+              <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-shimmer 404-btn" style="margin-top: auto; width: 100%;">Enroll Course</button>
+            </div>
+          </div>
+
+          <div class="register-card">
+            <img class="register-card-img" src="images/courses/physics_11zon.webp" alt="AP Physics">
+            <div class="register-card-content">
+              <h4 style="color: var(--white); font-size: 1rem; margin-bottom: 4px;">AP Physics & Electromagnetic Induction</h4>
+              <p style="color: var(--slate-400); font-size: 0.8rem; margin-bottom: var(--spacing-sm);">36 Credits • Advanced laboratory experiments.</p>
+              <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-shimmer 404-btn" style="margin-top: auto; width: 100%;">Enroll Course</button>
+            </div>
+          </div>
+
+          <div class="register-card">
+            <img class="register-card-img" src="images/courses/microeconomics_11zon.webp" alt="Economics">
+            <div class="register-card-content">
+              <h4 style="color: var(--white); font-size: 1rem; margin-bottom: 4px;">Microeconomics Principles & Data graphs</h4>
+              <p style="color: var(--slate-400); font-size: 0.8rem; margin-bottom: var(--spacing-sm);">28 Credits • Focus on consumer behavior and supply curves.</p>
+              <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-shimmer 404-btn" style="margin-top: auto; width: 100%;">Enroll Course</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: Advisor Consult Tab -->
+      <div class="dashboard-tab-panel" id="user-tab-consult" style="display: none;">
+        <div class="dashboard-header-banner">
+          <div>
+            <span style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Faculty Office Hours</span>
+            <h1 style="color: var(--white); font-family: var(--font-serif); font-size: 2.2rem; margin-top: 5px;">Schedule Advisor Consultation</h1>
+            <p style="color: var(--slate-300); margin: 5px 0 0;">Book a one-on-one session with Stackly Preparatory Deans and academic counselor teams.</p>
+          </div>
+        </div>
+
+        <div style="max-width: 600px; margin: 0 auto;">
+          <h2 class="dashboard-section-title">Consultation Request Form</h2>
+          <div class="glass-card" style="padding: var(--spacing-lg);">
+            <form onsubmit="event.preventDefault(); window.location.href='404.html';" class="auth-form" style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" value="Aditi Roy" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Scholastic Division</label>
+                <select class="form-control">
+                  <option>STEM & Science Tech Division</option>
+                  <option>Arts & Humanities Division</option>
+                  <option>Business & Corporate Division</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Desired Advisor Meeting Date</label>
+                <input type="date" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Key Discussion Questions</label>
+                <textarea class="form-control" rows="3" placeholder="Detail any college admissions questions or course waiver inquiries..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary btn-shimmer 404-btn" style="width: 100%; margin-top: 10px;">Book Consultation Session</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function logoutUser() {
+      alert("Sign out successful. Returning to login portal.");
+      window.location.href = 'login.html';
+    }
+
+    // Toggle Mobile Sidebar
+    const toggleBtn = document.querySelector('.sidebar-toggle-btn');
+    const sidebar = document.querySelector('.dashboard-sidebar');
+    if (toggleBtn && sidebar) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('show');
+      });
+      // Close sidebar when clicking outside on mobile
+      document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+          sidebar.classList.remove('show');
+        }
+      });
+    }
+
+    // Tab switching engine
+    const links = document.querySelectorAll('.sidebar-link[data-tab]');
+    const panels = document.querySelectorAll('.dashboard-tab-panel');
+    
+    links.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const tabId = link.getAttribute('data-tab');
+        if (tabId) {
+          // Remove active class from all links
+          links.forEach(l => l.classList.remove('active'));
+          // Add active class to clicked link
+          link.classList.add('active');
+          
+          // Hide all panels
+          panels.forEach(p => p.style.display = 'none');
+          // Show active panel
+          const activePanel = document.getElementById(tabId);
+          if (activePanel) {
+            activePanel.style.display = 'block';
+          }
+          
+          // Close mobile sidebar on select
+          if (sidebar) {
+            sidebar.classList.remove('show');
+          }
+        }
+      });
+    });
+
+    // Make sure all 404 buttons redirect correctly
+    document.querySelectorAll('.404-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = '404.html';
+      });
+    });
+  </script>
+</body>
+</html>

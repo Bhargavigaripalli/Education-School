@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Admin Dashboard | Stackly Academy</title>
+  <meta name="description" content="Access administration overview, student inquiries, courses registration controls, and counselor rosters.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/dashboards.css">
+  <style>
+    /* Custom style overrides for specific content elements */
+    .dashboard-header-banner {
+      background: linear-gradient(135deg, #152A4A 0%, var(--primary) 100%);
+      padding: var(--spacing-lg);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: var(--spacing-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .stats-card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+    }
+    
+    .dashboard-stats-card {
+      padding: var(--spacing-md);
+      text-align: left;
+    }
+    .dashboard-stats-card h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+    .dashboard-stats-card p {
+      font-size: 0.8rem;
+      color: var(--slate-400);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .dashboard-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    /* Admin Table Styling */
+    .admin-table-container {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--spacing-xl);
+    }
+    
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .admin-table th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--secondary);
+      padding: 1rem;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .admin-table td {
+      padding: 1rem;
+      color: var(--slate-300);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .badge-status {
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-pending {
+      background: rgba(245, 158, 11, 0.15);
+      color: #F59E0B;
+    }
+    .badge-approved {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10B981;
+    }
+    
+    @media (max-width: 992px) {
+      .stats-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .admin-table-container {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body style="background-color: var(--bg-dark);">
+
+  <div class="dashboard-container">
+    <!-- Mobile top bar header -->
+    <div class="dashboard-mobile-bar">
+      <a href="index.html" class="logo" aria-label="Stackly Home">
+        <img class="logo-img" src="images/stackly-logo.webp" alt="Stackly Logo">
+      </a>
+      <button class="sidebar-toggle-btn" aria-label="Toggle Dashboard Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+    </div>
+
+    <!-- Sidebar Layout panel -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo" aria-label="Stackly Home">
+          <img class="logo-img" src="images/stackly-logo.webp" alt="Stackly Logo">
+        </a>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="sidebar-item">
+          <a href="#" data-tab="admin-tab-home" class="sidebar-link active">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            Console Home
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="#" data-tab="admin-tab-catalog" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            Course Catalog
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="#" data-tab="admin-tab-announcements" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+            Announcements
+          </a>
+        </li>
+        <li class="sidebar-item" style="margin-top: auto;">
+          <a href="#" onclick="logoutAdmin()" class="sidebar-link" style="color: #EF4444;">
+            <svg viewBox="0 0 24 24" style="fill: #EF4444;"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+            Sign Out
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-user-badge">
+        <img class="sidebar-user-avatar" src="images/faculty/faculty-4_11zon.webp" alt="User Profile Image">
+        <div class="sidebar-user-name">
+          <h5>Dr. Evelyn Marcus</h5>
+          <p>STEM Division Dean</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Board -->
+    <main class="dashboard-main">
+      
+      <!-- PANEL 1: Console Home -->
+      <div class="dashboard-tab-panel" id="admin-tab-home" style="display: block;">
+        <!-- Admin Welcome Banner -->
+        <div class="dashboard-header-banner">
+          <div>
+            <span style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Stackly Faculty Portal</span>
+            <h1 style="color: var(--white); font-family: var(--font-serif); font-size: 2.2rem; margin-top: 5px;">Dr. Evelyn Marcus</h1>
+            <p style="color: var(--slate-300); margin: 5px 0 0;">Dean of STEM Division | Stackly Academy Administration</p>
+          </div>
+          <div style="background: rgba(255,255,255,0.06); padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.1); text-align: center;">
+            <span style="font-size: 0.7rem; color: var(--slate-400); text-transform: uppercase;">Faculty Level</span>
+            <div style="color: var(--secondary); font-weight: 700; font-size: 0.9rem; margin-top: 2px;">
+              Tier-1 Admin
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Card Grid -->
+        <div class="stats-card-grid">
+          <div class="glass-card dashboard-stats-card">
+            <h3>1,240</h3>
+            <p>Total Enrolled Students</p>
+          </div>
+          <div class="glass-card dashboard-stats-card">
+            <h3>98.2%</h3>
+            <p>Target Pass Rate</p>
+          </div>
+          <div class="glass-card dashboard-stats-card">
+            <h3>4</h3>
+            <p>Scholastic Divisions</p>
+          </div>
+          <div class="glass-card dashboard-stats-card">
+            <h3>18</h3>
+            <p>Active Mentors</p>
+          </div>
+        </div>
+
+        <!-- Pending Enrollment Applications Queue -->
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--spacing-lg);">
+          <div>
+            <h2 class="dashboard-section-title">Pending Enrollments</h2>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Syllabus Course</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="row-student-1">
+                    <td>Rohan Sen</td>
+                    <td>AP Physics</td>
+                    <td><span class="badge-status badge-pending">Pending Approval</span></td>
+                    <td>
+                      <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">Approve</button>
+                    </td>
+                  </tr>
+                  <tr id="row-student-2">
+                    <td>Shreya Iyer</td>
+                    <td>Creative Writing</td>
+                    <td><span class="badge-status badge-pending">Pending Review</span></td>
+                    <td>
+                      <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">Approve</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="dashboard-section-title">Counselor Tickets</h2>
+            <div class="glass-card" style="padding: var(--spacing-md);">
+              <div style="margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+                  <h4 style="color: var(--white); font-size: 0.85rem; margin: 0;">Admissions Ticket #2401</h4>
+                  <span class="badge-status badge-pending" style="font-size: 0.65rem;">New</span>
+                </div>
+                <p style="color: var(--slate-400); font-size: 0.75rem; margin: 0;">Kiran Sharma: "Requesting math prerequisite waivers."</p>
+              </div>
+              
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+                  <h4 style="color: var(--white); font-size: 0.85rem; margin: 0;">Tuition Waiver Inquiries</h4>
+                  <span class="badge-status badge-pending" style="font-size: 0.65rem;">Review</span>
+                </div>
+                <p style="color: var(--slate-400); font-size: 0.75rem; margin: 0;">Aditi Roy: "Installment setup for Calculus."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Course Catalog Tab -->
+      <div class="dashboard-tab-panel" id="admin-tab-catalog" style="display: none;">
+        <div class="dashboard-header-banner">
+          <div>
+            <span style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Curriculum Registry</span>
+            <h1 style="color: var(--white); font-family: var(--font-serif); font-size: 2.2rem; margin-top: 5px;">Institution Course Catalog Manager</h1>
+            <p style="color: var(--slate-300); margin: 5px 0 0;">Create, edit, and deactivate preparatory school classes.</p>
+          </div>
+        </div>
+
+        <h2 class="dashboard-section-title">
+          <span>Course Registry Matrix</span>
+          <button class="btn btn-outline btn-sm 404-btn" onclick="window.location.href='404.html'">+ Create Course</button>
+        </h2>
+        
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Course Name</th>
+                <th>Division</th>
+                <th>Max Tuition</th>
+                <th>Enrolled</th>
+                <th>Rating</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Advanced Placement (AP) Calculus BC</td>
+                <td>STEM Division</td>
+                <td>$150.00</td>
+                <td>245 Students</td>
+                <td>★ 5.0</td>
+                <td>
+                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Intro to Artificial Intelligence & Python</td>
+                <td>STEM Division</td>
+                <td>$99.00</td>
+                <td>180 Students</td>
+                <td>★ 4.0</td>
+                <td>
+                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Creative Writing Workshop & Literary Analysis</td>
+                <td>Arts Division</td>
+                <td>$49.00</td>
+                <td>312 Students</td>
+                <td>★ 5.0</td>
+                <td>
+                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                </td>
+              </tr>
+              <tr>
+                <td>AP Chemistry & Laboratory Science</td>
+                <td>STEM Division</td>
+                <td>$200.00</td>
+                <td>198 Students</td>
+                <td>★ 4.0</td>
+                <td>
+                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PANEL 3: Announcements Tab -->
+      <div class="dashboard-tab-panel" id="admin-tab-announcements" style="display: none;">
+        <div class="dashboard-header-banner">
+          <div>
+            <span style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Faculty Press Desk</span>
+            <h1 style="color: var(--white); font-family: var(--font-serif); font-size: 2.2rem; margin-top: 5px;">Announcements & Press Board</h1>
+            <p style="color: var(--slate-300); margin: 5px 0 0;">Draft and broadcast updates to students, parents, and advisor counseling boards.</p>
+          </div>
+        </div>
+
+        <div style="max-width: 600px; margin: 0 auto;">
+          <h2 class="dashboard-section-title">Draft Announcement</h2>
+          <div class="glass-card" style="padding: var(--spacing-lg);">
+            <form onsubmit="event.preventDefault(); window.location.href='404.html';" class="auth-form" style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
+              <div class="form-group">
+                <label class="form-label">Subject Headline</label>
+                <input type="text" class="form-control" placeholder="e.g. AP Registration Deadlines Extended" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Target Audience</label>
+                <select class="form-control">
+                  <option>All Enrolled Students & Faculty</option>
+                  <option>STEM Division Only</option>
+                  <option>Admissions Applicants</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Broadcast Announcement Body</label>
+                <textarea class="form-control" rows="4" placeholder="Draft updates about prerequisites, syllabus credentials, or scheduling changes..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary btn-shimmer 404-btn" style="width: 100%; margin-top: 10px;">Publish Broadcast</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function logoutAdmin() {
+      alert("Faculty session terminated. Returning to login portal.");
+      window.location.href = 'login.html';
+    }
+
+    // Toggle Mobile Sidebar
+    const toggleBtn = document.querySelector('.sidebar-toggle-btn');
+    const sidebar = document.querySelector('.dashboard-sidebar');
+    if (toggleBtn && sidebar) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('show');
+      });
+      // Close sidebar when clicking outside on mobile
+      document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+          sidebar.classList.remove('show');
+        }
+      });
+    }
+
+    // Tab switching engine
+    const links = document.querySelectorAll('.sidebar-link[data-tab]');
+    const panels = document.querySelectorAll('.dashboard-tab-panel');
+    
+    links.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const tabId = link.getAttribute('data-tab');
+        if (tabId) {
+          // Remove active class from all links
+          links.forEach(l => l.classList.remove('active'));
+          // Add active class to clicked link
+          link.classList.add('active');
+          
+          // Hide all panels
+          panels.forEach(p => p.style.display = 'none');
+          // Show active panel
+          const activePanel = document.getElementById(tabId);
+          if (activePanel) {
+            activePanel.style.display = 'block';
+          }
+          
+          // Close mobile sidebar on select
+          if (sidebar) {
+            sidebar.classList.remove('show');
+          }
+        }
+      });
+    });
+
+    // Make sure all 404 buttons redirect correctly
+    document.querySelectorAll('.404-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = '404.html';
+      });
+    });
+  </script>
+</body>
+</html>

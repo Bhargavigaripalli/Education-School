@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses Catalog | Stackly Academy</title>
+  <meta name="description" content="Search, filter, and register for elite academic prep courses, coding bootcamps, and languages with Stackly Academy.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/courses.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo" aria-label="Stackly Academy Home">
+        <img class="logo-img" src="images/stackly-logo.webp" alt="Stackly Logo">
+      </a>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="courses.html" class="nav-link active">Courses</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li class="nav-mobile-actions">
+          <a href="login.html" class="btn btn-outline btn-sm btn-shimmer">Login</a>
+          <a href="create-account.html" class="btn btn-secondary btn-sm btn-shimmer">Register</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm btn-shimmer">Login</a>
+        <a href="create-account.html" class="btn btn-secondary btn-sm btn-shimmer">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <div style="background-color: var(--primary); padding: 130px 0 60px; text-align: center; color: var(--white); position: relative; overflow: hidden;">
+    <div class="container relative" style="z-index: 2;">
+      <h1 style="color: var(--white); font-family: var(--font-serif); font-size: 2.8rem; margin-bottom: var(--spacing-xs);">Scholastic Courses Catalog</h1>
+      <p style="color: var(--slate-300);">Explore accredited advanced courses, laboratory sciences, and digital technologies representing pure excellence.</p>
+    </div>
+  </div>
+
+  <!-- Main Catalog Layout -->
+  <main class="container section-padding">
+    <div class="properties-layout">
+      <!-- Filter Sidebar Panel -->
+      <aside class="glass-card filter-sidebar">
+        <div class="filter-section">
+          <h3 class="filter-title">Keyword Search</h3>
+          <div class="form-group" style="margin-bottom: 0; margin-top: 0.5rem;">
+            <input type="text" class="form-control" id="filter-search" placeholder="e.g. Calculus, AI, Spanish">
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3 class="filter-title">Division</h3>
+          <div class="form-group" style="margin-bottom: 0; margin-top: 0.5rem;">
+            <select class="form-control" id="filter-category">
+              <option value="">All Divisions</option>
+              <option value="Science & Tech">Science & Tech</option>
+              <option value="Arts & Humanities">Arts & Humanities</option>
+              <option value="Business & Management">Business & Management</option>
+              <option value="Language & Culture">Language & Culture</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3 class="filter-title">Academic Level</h3>
+          <div class="form-group" style="margin-bottom: 0; margin-top: 0.5rem;">
+            <select class="form-control" id="filter-level">
+              <option value="">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced (AP)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3 class="filter-title">Max Tuition (term)</h3>
+          <div class="range-slider-container">
+            <input type="range" id="filter-price" min="40" max="250" step="10" value="250">
+            <div class="range-slider-labels">
+              <span>$40</span>
+              <strong id="price-val" style="color: var(--primary); font-size: 0.95rem;">$250</strong>
+              <span>$250</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Results Catalog Area -->
+      <section class="courses-grid-wrapper">
+        <div class="courses-results-bar">
+          <span id="results-count">9 courses available</span>
+          <div class="courses-sort">
+            <label for="sort-select" style="font-size: 0.85rem; font-weight: 600; margin-right: 0.5rem;">Sort:</label>
+            <select id="sort-select" onchange="alert('Catalog sorting logic simulated!')">
+              <option value="popularity">Popularity</option>
+              <option value="price-low">Tuition: Low to High</option>
+              <option value="price-high">Tuition: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Catalog Courses Grid -->
+        <div class="grid courses-catalog-grid" id="courses-container">
+          <!-- Populated dynamically via courses.js -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer Area -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <img class="logo-img" src="images/stackly-logo.webp" alt="Stackly Logo">
+        <p style="color: var(--slate-400); font-size: 0.9rem; margin-top: 1rem;">Stackly Academy is a globally recognized, fully accredited online scholastic institution offering rigorous high-school and preparatory college curriculums.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Academy Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="about.html" class="footer-link">About Us</a></li>
+          <li><a href="courses.html" class="footer-link">Courses Catalog</a></li>
+          <li><a href="blog.html" class="footer-link">News & Blog</a></li>
+          <li><a href="contact.html" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Divisions</h4>
+        <ul class="footer-links">
+          <li><a href="courses.html?category=Science%20%26%20Tech" class="footer-link">Science & Technology</a></li>
+          <li><a href="courses.html?category=Arts%20%26%20Humanities" class="footer-link">Arts & Humanities</a></li>
+          <li><a href="courses.html?category=Business%20%26%20Management" class="footer-link">Business & Finance</a></li>
+          <li><a href="courses.html?category=Language%20%26%20Culture" class="footer-link">Languages & Culture</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Admissions</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <p>100 Academic Circle,<br>Cambridge, MA 02138, USA</p>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <p>+1 (555) 019-2831</p>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <p>admissions@stackly.edu</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Stackly Academy. All rights reserved.</p>
+      <p>Accredited by the New England Commission of Higher Education (NECHE)</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* --- 404 Page Specific Styles --- */
+
+.err-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: var(--primary);
+  overflow: hidden;
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+/* Background Soft Glow */
+.err-bg-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(217, 167, 74, 0.08) 0%, rgba(13, 148, 136, 0.05) 50%, transparent 100%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(60px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Drifting background elements */
+.drifting-icon {
+  position: absolute;
+  opacity: 0.15;
+  z-index: 2;
+  pointer-events: none;
+  animation: floatDrift 15s ease-in-out infinite alternate;
+}
+
+.drifting-icon-1 {
+  top: 15%;
+  left: 10%;
+  animation-duration: 18s;
+}
+.drifting-icon-2 {
+  top: 20%;
+  right: 15%;
+  animation-duration: 22s;
+  animation-delay: 2s;
+}
+.drifting-icon-3 {
+  bottom: 15%;
+  left: 15%;
+  animation-duration: 16s;
+  animation-delay: 4s;
+}
+.drifting-icon-4 {
+  bottom: 20%;
+  right: 12%;
+  animation-duration: 20s;
+  animation-delay: 1s;
+}
+
+@keyframes floatDrift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(40px, -45px) rotate(15deg);
+  }
+}
+
+/* Error Content Box */
+.err-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 540px;
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-premium), 0 0 40px rgba(0, 0, 0, 0.2);
+  animation: errFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes errFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.err-illustration {
+  margin-bottom: var(--spacing-sm);
+  display: flex;
+  justify-content: center;
+}
+
+.err-illustration svg {
+  animation: floatIllustration 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatIllustration {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+.err-number {
+  font-size: 6.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--secondary) !important;
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 2px;
+}
+
+.err-content h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--white);
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
+}
+
+.err-content p {
+  color: var(--slate-300) !important;
+  margin-bottom: var(--spacing-xl);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.err-content .btn {
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+/* Adjustments for logo inside drift wrapper */
+.drifting-icon .logo-img {
+  filter: brightness(0) invert(1);
+}
