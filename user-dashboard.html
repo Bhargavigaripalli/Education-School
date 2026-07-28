@@ -114,6 +114,13 @@
       flex-grow: 1;
     }
     
+    .dashboard-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-xl);
+    }
+    
     @media (max-width: 992px) {
       .stats-card-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -126,6 +133,20 @@
         margin: 0 auto;
       }
       .register-grid {
+        grid-template-columns: 1fr;
+      }
+      .dashboard-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .dashboard-header-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+      }
+      .stats-card-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -282,7 +303,7 @@
         </div>
 
         <!-- Counselor Consultations and Wishlist -->
-        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--spacing-lg);">
+        <div class="dashboard-bottom-grid">
           <div>
             <h2 class="dashboard-section-title">Academic Counselors</h2>
             <div class="glass-card" style="padding: var(--spacing-md);">
@@ -292,7 +313,7 @@
                   <h4 style="color: var(--white); font-size: 0.95rem; margin: 0;">Dr. Evelyn Marcus</h4>
                   <p style="color: var(--slate-400); font-size: 0.75rem; margin: 0;">STEM Lead Advisor • booked: July 30, 2026</p>
                 </div>
-                <a href="404.html" class="btn btn-outline btn-sm 404-btn" style="margin-left: auto; padding: 0.35rem 0.75rem;">Reschedule</a>
+                <a href="404.html" class="btn btn-outline btn-sm btn-404" style="margin-left: auto; padding: 0.35rem 0.75rem;">Reschedule</a>
               </div>
               
               <div style="display: flex; align-items: center; gap: 1rem;">
@@ -301,7 +322,7 @@
                   <h4 style="color: var(--white); font-size: 0.95rem; margin: 0;">Dean Richard Sterling</h4>
                   <p style="color: var(--slate-400); font-size: 0.75rem; margin: 0;">Admissions Advisor • booked: Aug 05, 2026</p>
                 </div>
-                <a href="404.html" class="btn btn-outline btn-sm 404-btn" style="margin-left: auto; padding: 0.35rem 0.75rem;">Join Office</a>
+                <a href="404.html" class="btn btn-outline btn-sm btn-404" style="margin-left: auto; padding: 0.35rem 0.75rem;">Join Office</a>
               </div>
             </div>
           </div>
@@ -312,7 +333,7 @@
               <svg viewBox="0 0 24 24" style="width: 40px; height: 40px; fill: var(--secondary); margin-bottom: var(--spacing-xs);"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
               <h4 style="color: var(--white); font-size: 0.95rem; margin-bottom: 2px;">Your Wishlist</h4>
               <p style="color: var(--slate-400); font-size: 0.8rem; margin-bottom: var(--spacing-sm);">Quick access to course syllabus charts and fees.</p>
-              <a href="404.html" class="btn btn-secondary btn-sm btn-shimmer 404-btn" style="display: block;">Manage Favorites</a>
+              <a href="404.html" class="btn btn-secondary btn-sm btn-shimmer btn-404" style="display: block;">Manage Favorites</a>
             </div>
           </div>
         </div>
@@ -336,7 +357,7 @@
             <div class="register-card-content">
               <h4 style="color: var(--white); font-size: 1rem; margin-bottom: 4px;">AP Chemistry & Molecular Science</h4>
               <p style="color: var(--slate-400); font-size: 0.8rem; margin-bottom: var(--spacing-sm);">32 Credits • Mapped to AP Exams syllabus core.</p>
-              <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-shimmer 404-btn" style="margin-top: auto; width: 100%;">Enroll Course</button>
+              <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-shimmer btn-404" style="margin-top: auto; width: 100%;">Enroll Course</button>
             </div>
           </div>
 
@@ -345,7 +366,7 @@
             <div class="register-card-content">
               <h4 style="color: var(--white); font-size: 1rem; margin-bottom: 4px;">AP Physics & Electromagnetic Induction</h4>
               <p style="color: var(--slate-400); font-size: 0.8rem; margin-bottom: var(--spacing-sm);">36 Credits • Advanced laboratory experiments.</p>
-              <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-shimmer 404-btn" style="margin-top: auto; width: 100%;">Enroll Course</button>
+              <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-shimmer btn-404" style="margin-top: auto; width: 100%;">Enroll Course</button>
             </div>
           </div>
 
@@ -354,7 +375,7 @@
             <div class="register-card-content">
               <h4 style="color: var(--white); font-size: 1rem; margin-bottom: 4px;">Microeconomics Principles & Data graphs</h4>
               <p style="color: var(--slate-400); font-size: 0.8rem; margin-bottom: var(--spacing-sm);">28 Credits • Focus on consumer behavior and supply curves.</p>
-              <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-shimmer 404-btn" style="margin-top: auto; width: 100%;">Enroll Course</button>
+              <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-shimmer btn-404" style="margin-top: auto; width: 100%;">Enroll Course</button>
             </div>
           </div>
         </div>
@@ -394,7 +415,7 @@
                 <label class="form-label">Key Discussion Questions</label>
                 <textarea class="form-control" rows="3" placeholder="Detail any college admissions questions or course waiver inquiries..." required></textarea>
               </div>
-              <button type="submit" class="btn btn-secondary btn-shimmer 404-btn" style="width: 100%; margin-top: 10px;">Book Consultation Session</button>
+              <button type="submit" class="btn btn-secondary btn-shimmer btn-404" style="width: 100%; margin-top: 10px;">Book Consultation Session</button>
             </form>
           </div>
         </div>
@@ -457,7 +478,7 @@
     });
 
     // Make sure all 404 buttons redirect correctly
-    document.querySelectorAll('.404-btn').forEach(btn => {
+    document.querySelectorAll('.btn-404').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();

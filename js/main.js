@@ -8,13 +8,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Sticky Glass Header ---
   const header = document.querySelector('header');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-  });
+  if (header) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  }
 
   // --- Scroll Progress Bar ---
   const scrollProgressBar = document.querySelector('.scroll-progress-bar');

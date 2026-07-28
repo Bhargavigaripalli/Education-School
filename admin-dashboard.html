@@ -102,12 +102,33 @@
       color: #10B981;
     }
     
+    .dashboard-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-xl);
+    }
+    
     @media (max-width: 992px) {
       .stats-card-grid {
         grid-template-columns: repeat(2, 1fr);
       }
       .admin-table-container {
         overflow-x: auto;
+      }
+      .dashboard-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .dashboard-header-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+      }
+      .stats-card-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -210,7 +231,7 @@
         </div>
 
         <!-- Pending Enrollment Applications Queue -->
-        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--spacing-lg);">
+        <div class="dashboard-bottom-grid">
           <div>
             <h2 class="dashboard-section-title">Pending Enrollments</h2>
             <div class="admin-table-container">
@@ -229,7 +250,7 @@
                     <td>AP Physics</td>
                     <td><span class="badge-status badge-pending">Pending Approval</span></td>
                     <td>
-                      <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">Approve</button>
+                      <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-404" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">Approve</button>
                     </td>
                   </tr>
                   <tr id="row-student-2">
@@ -237,7 +258,7 @@
                     <td>Creative Writing</td>
                     <td><span class="badge-status badge-pending">Pending Review</span></td>
                     <td>
-                      <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">Approve</button>
+                      <button onclick="window.location.href='404.html'" class="btn btn-secondary btn-sm btn-404" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">Approve</button>
                     </td>
                   </tr>
                 </tbody>
@@ -280,7 +301,7 @@
 
         <h2 class="dashboard-section-title">
           <span>Course Registry Matrix</span>
-          <button class="btn btn-outline btn-sm 404-btn" onclick="window.location.href='404.html'">+ Create Course</button>
+          <button class="btn btn-outline btn-sm btn-404" onclick="window.location.href='404.html'">+ Create Course</button>
         </h2>
         
         <div class="admin-table-container">
@@ -303,7 +324,7 @@
                 <td>245 Students</td>
                 <td>★ 5.0</td>
                 <td>
-                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm btn-404" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
                 </td>
               </tr>
               <tr>
@@ -313,17 +334,17 @@
                 <td>180 Students</td>
                 <td>★ 4.0</td>
                 <td>
-                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm btn-404" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
                 </td>
               </tr>
               <tr>
-                <td>Creative Writing Workshop & Literary Analysis</td>
+                <td>Creative Writing Workshop</td>
                 <td>Arts Division</td>
                 <td>$49.00</td>
                 <td>312 Students</td>
                 <td>★ 5.0</td>
                 <td>
-                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm btn-404" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
                 </td>
               </tr>
               <tr>
@@ -333,7 +354,7 @@
                 <td>198 Students</td>
                 <td>★ 4.0</td>
                 <td>
-                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm 404-btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
+                  <button onclick="window.location.href='404.html'" class="btn btn-outline btn-sm btn-404" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Edit</button>
                 </td>
               </tr>
             </tbody>
@@ -371,7 +392,7 @@
                 <label class="form-label">Broadcast Announcement Body</label>
                 <textarea class="form-control" rows="4" placeholder="Draft updates about prerequisites, syllabus credentials, or scheduling changes..." required></textarea>
               </div>
-              <button type="submit" class="btn btn-secondary btn-shimmer 404-btn" style="width: 100%; margin-top: 10px;">Publish Broadcast</button>
+              <button type="submit" class="btn btn-secondary btn-shimmer btn-404" style="width: 100%; margin-top: 10px;">Publish Broadcast</button>
             </form>
           </div>
         </div>
@@ -434,7 +455,7 @@
     });
 
     // Make sure all 404 buttons redirect correctly
-    document.querySelectorAll('.404-btn').forEach(btn => {
+    document.querySelectorAll('.btn-404').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
