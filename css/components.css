@@ -106,7 +106,7 @@
 }
 .property-card:hover {
   transform: translateY(-8px);
-  box-shadow: var(--shadow-premium), 0 15px 30px rgba(43, 27, 23, 0.08);
+  box-shadow: var(--shadow-premium), 0 15px 30px rgba(var(--primary-rgb), 0.08);
   border-color: var(--accent);
 }
 
@@ -465,25 +465,25 @@
 }
 .property-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15), 0 1px 3px rgba(43, 27, 23, 0.05) !important;
+  box-shadow: 0 20px 40px rgba(var(--secondary-rgb), 0.15), 0 1px 3px rgba(var(--primary-rgb), 0.05) !important;
   border-color: var(--secondary) !important;
 }
 .category-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.12) !important;
+  box-shadow: 0 15px 30px rgba(var(--secondary-rgb), 0.12) !important;
   border-color: var(--secondary) !important;
 }
 .why-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.08) !important;
+  box-shadow: 0 15px 30px rgba(var(--secondary-rgb), 0.08) !important;
   border-color: var(--secondary) !important;
 }
 .leader-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.08) !important;
+  box-shadow: 0 15px 30px rgba(var(--secondary-rgb), 0.08) !important;
 }
 .award-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.08) !important;
+  box-shadow: 0 15px 30px rgba(var(--secondary-rgb), 0.08) !important;
   border-color: var(--secondary) !important;
 }

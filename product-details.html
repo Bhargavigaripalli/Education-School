@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Course Details | Stackly Academy</title>
-  <meta name="description" content="Explore ingredient lists, suitability, usage guides, and academic expert advice for this premium cosmetic product.">
+  <meta name="description" content="Explore syllabus topics, prerequisites, study paths, and advisor guidance for this premium preparatory course.">
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/product-details.css">
@@ -314,8 +320,19 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/pages/product-details.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof AOS !== 'undefined') {
+        AOS.init({
+          duration: 800,
+          once: true
+        });
+      }
+    });
+  </script>
 </body>
 </html>

@@ -15,12 +15,39 @@
   <meta property="og:description" content="Discover premium premium scholastic, humanities, business management, and languages with India's premier academic boutique.">
   <meta property="og:image" content="images/campus-hero.jpg">
   
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/home.css">
 </head>
 <body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="pl-panel pl-panel-left"></div>
+    <div class="pl-panel pl-panel-right"></div>
+    <div class="pl-center">
+      <div class="pl-icon-ring">
+        <svg class="pl-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 50px; height: 50px;">
+          <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3Z" fill="var(--secondary)" />
+          <path d="M3.5 12.06V16.5L12 21L20.5 16.5V12.06L12 16.5L3.5 12.06Z" fill="var(--secondary)" opacity="0.8" />
+        </svg>
+      </div>
+      <div class="pl-brand" aria-label="STACKLY">
+        <span>S</span><span>T</span><span>A</span><span>C</span><span>K</span><span>L</span><span>Y</span>
+      </div>
+      <p class="pl-tagline">Forging Excellence</p>
+      <div class="pl-energy-track">
+        <div class="pl-energy-fill" id="preloader-energy-fill"></div>
+      </div>
+      <span class="pl-percent" id="preloader-percent">0%</span>
+    </div>
+  </div>
 
   <!-- Scroll Progress Indicator -->
   <div class="scroll-progress-container" id="scroll-progress-container">
@@ -61,114 +88,72 @@
 
   <!-- SECTION 1: Hero Area with Advanced Search -->
   <main>
-    <section class="hero" id="hero-section">
-      <div class="hero-bg" style="background-image: url('images/campus-hero_11zon.webp');"></div>
-      <div class="hero-overlay"></div>
-      <canvas id="hero-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; opacity: 0.55;"></canvas>
-      <div class="skyline-backdrop"></div>
-      
-      <!-- Floating Blur Blobs behind the media cards -->
-      <div class="hero-blob hero-blob-1"></div>
-      <div class="hero-blob hero-blob-2"></div>
-
-      <div class="container hero-content">
-        <!-- LEFT COLUMN: Typography & Finder -->
-        <div class="hero-left">
-          <span class="hero-subtitle">Curated Prep Curriculums & Scholastic Excellence</span>
-          <h1 class="hero-title">Shape Your<br><span>Academic</span> Future</h1>
-          <p class="hero-desc">Explore verified college-preparatory courses, expert faculty lecture series, and receive individual guidance from elite academic mentors.</p>
-           
-          <div class="glass-panel search-panel glass-card-dark" id="hero-search-panel">
-            <div class="search-tabs">
-              <button class="search-tab-btn active">Search Courses</button>
-              <button class="search-tab-btn" onclick="window.location.href='products.html?type=Science & Tech'">Science & Tech</button>
-            </div>
-            <div class="search-fields-grid">
-              <div class="search-field">
-                <label for="search-type">Category</label>
-                <select id="search-type">
-                  <option value="">Any Division</option>
-                  <option value="Science & Tech">Science & Tech</option>
-                  <option value="Arts & Humanities">Arts & Humanities</option>
-                  <option value="Business & Management">Business & Management</option>
-                  <option value="Language & Culture">Language & Culture</option>
-                </select>
+    <section class="hero-slider-section swiper mainHeroSlider" id="hero-section">
+      <div class="swiper-wrapper">
+        <!-- Slide 1 -->
+        <div class="swiper-slide hero-slide-item" style="background-image: url('images/campus-hero_11zon.webp');">
+          <div class="container hero-content-wrapper">
+            <div class="row align-items-center justify-content-between" style="display: flex; flex-wrap: wrap; width: 100%; justify-content: space-between; align-items: center;">
+              <div class="col-lg-6 hero-left" data-aos="fade-right" style="flex: 1.2; min-width: 300px; padding-right: 1.5rem;">
+                <div class="accent-square-indicator">
+                  <span class="square-bullet"></span>
+                  <span class="text-uppercase tracking-wider fw-bold text-accent" style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Your Academic Future Starts Here</span>
+                </div>
+                <h1 class="hero-heading mb-4">
+                  Shape Your<br><span>Academic</span> Future
+                </h1>
+                <div class="accent-line"></div>
+                <p class="hero-tagline">
+                  Explore accredited college-preparatory courses, expert faculty lecture series, and receive individual guidance from elite academic mentors.
+                </p>
+                <div class="d-flex flex-wrap gap-3" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                  <a href="products.html" class="btn btn-secondary btn-shimmer">Explore Courses</a>
+                  <a href="about.html" class="btn btn-outline" style="border-color: var(--secondary); color: var(--secondary);">Learn More</a>
+                </div>
               </div>
-              
-              <div class="search-field">
-                <label for="search-brand">Brand</label>
-                <select id="search-brand">
-                  <option value="">Any Division</option>
-                  <option value="STEM Div">STEM Div</option>
-                  <option value="Arts Div">Arts Div</option>
-                  <option value="Business Div">Business Div</option>
-                  <option value="Language Div">Language Div</option>
-                  <option value="Electives Div">Electives Div</option>
-                </select>
+              <div class="col-lg-5 d-none d-lg-block hero-right" data-aos="fade-left" style="flex: 0.8; text-align: right; display: flex; justify-content: flex-end; align-items: center;">
+                <img class="img-fluid floating-builder-img" src="images/student-learning_11zon.webp" alt="College Prep Students" style="max-width: 360px; width: 100%; border-radius: var(--radius-lg); height: 420px; object-fit: cover;">
               </div>
-              
-              <div class="search-field">
-                <label for="search-concern">Scholastic Area</label>
-                <select id="search-concern">
-                  <option value="">Any Specialty</option>
-                  <option value="Calculus">Calculus & Math</option>
-                  <option value="Chemistry">Chemistry & Science</option>
-                  <option value="Physics">Physics & STEM</option>
-                  <option value="Coding">Coding & Python</option>
-                </select>
-              </div>
-
-              <div class="search-field">
-                <label for="search-price">Max Tuition</label>
-                <select id="search-price">
-                  <option value="">No Max</option>
-                  <option value="80">$80</option>
-                  <option value="100">$100</option>
-                  <option value="150">$150</option>
-                  <option value="200">$200</option>
-                  <option value="250">$250</option>
-                </select>
-              </div>
-
-              <button class="btn btn-secondary btn-shimmer hero-search-btn" id="hero-search-btn">
-                <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: var(--primary);"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                Search Courses
-              </button>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: premium Framed Visuals -->
-        <div class="hero-right">
-          <!-- Floating stats badges -->
-          <div class="floating-stat-card stat-card-1 glass-card">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
-            <div>
-              <h4>100% Accredited</h4>
-              <p>Global Recognition</p>
+        <!-- Slide 2 -->
+        <div class="swiper-slide hero-slide-item" style="background-image: url('images/student-learning_11zon.webp');">
+          <div class="container hero-content-wrapper">
+            <div class="row align-items-center justify-content-between" style="display: flex; flex-wrap: wrap; width: 100%; justify-content: space-between; align-items: center;">
+              <div class="col-lg-6 hero-left" style="flex: 1.2; min-width: 300px; padding-right: 1.5rem;">
+                <div class="accent-square-indicator">
+                  <span class="square-bullet"></span>
+                  <span class="text-uppercase tracking-wider fw-bold text-accent" style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Accredited Curriculums & Mentors</span>
+                </div>
+                <h1 class="hero-heading mb-4">
+                  Master STEM &<br><span>Modern</span> Humanities
+                </h1>
+                <div class="accent-line"></div>
+                <p class="hero-tagline">
+                  Bridge raw academic determination with modern digital study strategies to deliver visible, sustainable exam results.
+                </p>
+                <div class="d-flex flex-wrap gap-3" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                  <a href="create-account.html" class="btn btn-secondary btn-shimmer">Apply Admission</a>
+                  <a href="contact.html" class="btn btn-outline" style="border-color: var(--secondary); color: var(--secondary);">Contact Advisor</a>
+                </div>
+              </div>
+              <div class="col-lg-5 d-none d-lg-block hero-right" style="flex: 0.8; text-align: right; display: flex; justify-content: flex-end; align-items: center;">
+                <img class="img-fluid floating-builder-img" src="images/courses/physics_11zon.webp" alt="Interactive Physics Classes" style="max-width: 360px; width: 100%; border-radius: var(--radius-lg); height: 420px; object-fit: cover;">
+              </div>
             </div>
-          </div>
-
-          <div class="floating-stat-card stat-card-2 glass-card">
-            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-            <div>
-              <h4>4.9 / 5.0</h4>
-              <p>Student Reviews</p>
-            </div>
-          </div>
-
-          <!-- Animated asymmetric image frame -->
-          <div class="hero-media-wrapper">
-            <div class="hero-media-frame"></div>
           </div>
         </div>
       </div>
+      <!-- Swiper Pagination -->
+      <div class="swiper-pagination container position-absolute bottom-0 start-50 translate-middle-x mb-4 text-start" style="z-index: 10; left: 50%; transform: translateX(-50%);"></div>
     </section>
 
     <!-- SECTION 2: Scholastic Divisions -->
     <section class="section-padding container reveal reveal-up" id="categories-section">
       <div class="section-header text-center">
-        <span class="section-subtitle">Exquisite Formulations</span>
+        <span class="section-subtitle">Scholastic Divisions</span>
         <h2 class="section-title">Explore Our Educational Divisions</h2>
         <p class="section-desc text-center">Browse our preparatory curriculums categorized by scholastic fields.</p>
       </div>
@@ -212,7 +197,7 @@
       <div class="container">
         <div class="section-header text-center">
           <span class="section-subtitle">Premium Selections</span>
-          <h2 class="section-title">Featured Formulations</h2>
+          <h2 class="section-title">Featured Prep Courses</h2>
           <p class="section-desc text-center">A curated portfolio representing our most celebrated premium scholastic and humanities essentials.</p>
         </div>
         
@@ -227,49 +212,75 @@
       </div>
     </section>
 
-    <!-- SECTION 4: Why Choose Stackly Academy -->
+    <!-- SECTION 4: About Stackly Academy & Why Choose Us -->
     <section class="section-padding container reveal reveal-up" id="why-choose-section">
-      <div class="section-header text-center">
-        <span class="section-subtitle">Scholastic Standards</span>
-        <h2 class="section-title">Why Choose Stackly Academy</h2>
-        <p class="section-desc text-center">Providing accredited preparatory courses and mentoring that ensure your routines remain safe and highly effective.</p>
-      </div>
-      <div class="grid why-grid">
-        <div class="glass-card why-card">
-          <span class="why-card-num">01</span>
-          <h4>NECHE Accredited</h4>
-          <p>Every course curriculum undergoes strict regional board audits and reviews and dermatological verification.</p>
+      <div class="row align-items-center g-5" style="display: flex; flex-wrap: wrap; width: 100%; justify-content: space-between; align-items: center;">
+        
+        <!-- Collage Grid (Left) -->
+        <div class="col-lg-6 about-collage-container" data-aos="fade-right" style="flex: 1; min-width: 300px; padding-right: 1.5rem; box-sizing: border-box;">
+          <div class="about-collage-grid" style="border: 2px solid var(--secondary); padding: 1rem; border-radius: var(--radius-lg); background: rgba(255,255,255,0.01);">
+            <img class="about-collage-top" src="images/student-learning_11zon.webp" alt="College Prep Students" loading="lazy">
+            <img class="about-collage-bl" src="images/courses/physics_11zon.webp" alt="Physics Class" loading="lazy">
+            <img class="about-collage-br" src="images/courses/creative-writing_11zon.webp" alt="Literature & Creative Writing" loading="lazy">
+          </div>
         </div>
 
-        <div class="glass-card why-card">
-          <span class="why-card-num">02</span>
-          <h4>Elite Faculty Mentors</h4>
-          <p>Our classes are led by certified researchers. Our signature ingredients are sustainably harvested and ethically certified.</p>
+        <!-- Content & Benefit Cards (Right) -->
+        <div class="col-lg-6" data-aos="fade-left" style="flex: 1; min-width: 300px; box-sizing: border-box;">
+          <div class="section-tag" style="margin-bottom: var(--spacing-xs);">
+            <span class="square-bullet"></span>
+            <span class="text-accent" style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Why Choose Us</span>
+          </div>
+          <h2 class="text-uppercase fw-bold fs-1 mb-3" style="font-family: var(--font-serif); font-size: 2.2rem; line-height: 1.2; text-transform: uppercase; color: var(--primary); margin-bottom: var(--spacing-xs);">
+            Committed to Academic Prep & Success
+          </h2>
+          <div class="accent-line"></div>
+          <p class="text-white-50 lh-lg mb-4" style="color: var(--slate-600); line-height: 1.6; margin-bottom: var(--spacing-md);">
+            Founded with the singular goal of elevating college entrance readiness, Stackly Academy provides a premium collegiate environment. We bridge accredited courses with modern virtual workspaces to deliver visible, sustainable student results.
+          </p>
+
+          <!-- Benefits Grid -->
+          <div class="row g-3 mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: var(--spacing-md);">
+            <div class="benefit-card">
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="benefit-icon-wrapper">
+                  <i class="ri-user-star-fill"></i>
+                </div>
+                <div class="fw-bold" style="font-weight: 700; color: var(--primary); font-size: 0.9rem;">Elite Faculty advisors</div>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="benefit-icon-wrapper">
+                  <i class="ri-shield-check-fill"></i>
+                </div>
+                <div class="fw-bold" style="font-weight: 700; color: var(--primary); font-size: 0.9rem;">NECHE Accredited</div>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="benefit-icon-wrapper">
+                  <i class="ri-calendar-todo-fill"></i>
+                </div>
+                <div class="fw-bold" style="font-weight: 700; color: var(--primary); font-size: 0.9rem;">Custom Study Roadmaps</div>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="benefit-icon-wrapper">
+                  <i class="ri-flask-fill"></i>
+                </div>
+                <div class="fw-bold" style="font-weight: 700; color: var(--primary); font-size: 0.9rem;">Interactive Science Labs</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3" style="display: flex; gap: 1rem;">
+            <a href="about.html" class="btn btn-secondary btn-shimmer">Read More</a>
+            <a href="products.html" class="btn btn-outline" style="border-color: var(--secondary); color: var(--secondary);">Explore Courses &rarr;</a>
+          </div>
         </div>
 
-        <div class="glass-card why-card">
-          <span class="why-card-num">03</span>
-          <h4>Individual Guidance</h4>
-          <p>Direct digital access to college prep counselors and formulation specialists to craft custom routine maps.</p>
-        </div>
-
-        <div class="glass-card why-card">
-          <span class="why-card-num">04</span>
-          <h4>Curriculum Clarity</h4>
-          <p>Clear syllabus pathways with zero hidden terms or charges, synthetic fillers, sulfates, or hidden toxic additives.</p>
-        </div>
-
-        <div class="glass-card why-card">
-          <span class="why-card-num">05</span>
-          <h4>Interactive Science Labs</h4>
-          <p>Classes enriched with virtual laboratory workspaces like squalane, hyaluronic acid, and cold-pressed argan oil.</p>
-        </div>
-
-        <div class="glass-card why-card">
-          <span class="why-card-num">06</span>
-          <h4>Adaptive Course Finder</h4>
-          <p>Interactive digital skill matrices matching your grade levels matching your exact academic parameters to correct products.</p>
-        </div>
       </div>
     </section>
 
@@ -279,7 +290,7 @@
         <div class="section-header text-center">
           <span class="section-subtitle">Targeted Growth</span>
           <h2 class="section-title">Explore by Division</h2>
-          <p class="section-desc text-center">Explore preparatory courses specifically designed for your level's unique behavior.</p>
+          <p class="section-desc text-center">Explore preparatory courses specifically designed for your level's academic progress.</p>
         </div>
         <div class="grid locations-grid">
           <div class="location-card" onclick="window.location.href='products.html?type=Science & Tech'">
@@ -309,28 +320,35 @@
       </div>
     </section>
 
-    <!-- SECTION 6: academic Store Statistics -->
-    <section class="stats-banner text-center" id="statistics-section">
-      <div class="container grid stats-grid">
-        <div class="stat-item">
-          <span class="stat-num" data-target="8500" data-suffix="+">0</span>
-          <span class="stat-label">Accredited Pass Rate</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="4200" data-suffix="+">0</span>
-          <span class="stat-label">Successful Alumni</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="4" data-suffix=" Ranges">0</span>
-          <span class="stat-label">Scholastic Divisions</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="15" data-suffix="+">0</span>
-          <span class="stat-label">Science & Tech Experts</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="8" data-suffix="">0</span>
-          <span class="stat-label">Accreditation Boards</span>
+    <!-- SECTION 6: Academy Statistics -->
+    <section class="stats-strip-section py-5" id="statistics-section">
+      <div class="container">
+        <div class="row g-4 text-center" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; width: 100%;">
+          <div class="stat-counter-box" data-aos="zoom-in" data-aos-delay="100">
+            <i class="ri-award-line stat-icon"></i>
+            <div class="stat-number" data-target="98" data-suffix="%">0</div>
+            <div style="text-transform: uppercase; color: var(--slate-300); font-size: 0.8rem; letter-spacing: 1px; font-weight: 700;">Pass Rate</div>
+          </div>
+          <div class="stat-counter-box" data-aos="zoom-in" data-aos-delay="200">
+            <i class="ri-user-star-line stat-icon"></i>
+            <div class="stat-number" data-target="4200" data-suffix="+">0</div>
+            <div style="text-transform: uppercase; color: var(--slate-300); font-size: 0.8rem; letter-spacing: 1px; font-weight: 700;">Successful Alumni</div>
+          </div>
+          <div class="stat-counter-box" data-aos="zoom-in" data-aos-delay="300">
+            <i class="ri-book-open-line stat-icon"></i>
+            <div class="stat-number" data-target="4" data-suffix="">0</div>
+            <div style="text-transform: uppercase; color: var(--slate-300); font-size: 0.8rem; letter-spacing: 1px; font-weight: 700;">Scholastic Fields</div>
+          </div>
+          <div class="stat-counter-box" data-aos="zoom-in" data-aos-delay="400">
+            <i class="ri-presentation-line stat-icon"></i>
+            <div class="stat-number" data-target="15" data-suffix="+">0</div>
+            <div style="text-transform: uppercase; color: var(--slate-300); font-size: 0.8rem; letter-spacing: 1px; font-weight: 700;">Faculty Advisors</div>
+          </div>
+          <div class="stat-counter-box" data-aos="zoom-in" data-aos-delay="500">
+            <i class="ri-government-line stat-icon"></i>
+            <div class="stat-number" data-target="8" data-suffix="">0</div>
+            <div style="text-transform: uppercase; color: var(--slate-300); font-size: 0.8rem; letter-spacing: 1px; font-weight: 700;">Accreditation Boards</div>
+          </div>
         </div>
       </div>
     </section>
@@ -338,7 +356,7 @@
     <!-- SECTION 7: Meet Our Faculty Advisors -->
     <section class="section-padding container reveal reveal-up" id="agents-section">
       <div class="section-header text-center">
-        <span class="section-subtitle">Science & Tech educators</span>
+        <span class="section-subtitle">Expert Faculty Advisors</span>
         <h2 class="section-title">Meet Our Academy Faculty</h2>
         <p class="section-desc text-center">Learn from expert industry researchers, college counselors, and accredited educators.</p>
       </div>
@@ -396,7 +414,72 @@
       </div>
     </section>
 
-    <!-- SECTION 10: FAQ Section -->
+    <!-- SECTION 10: Interactive GPA Target Calculator -->
+    <section class="section-padding reveal reveal-up" style="background-color: var(--slate-50);" id="gpa-calculator-section">
+      <div class="container">
+        <div class="row align-items-center g-5" style="display: flex; flex-wrap: wrap; width: 100%; justify-content: space-between; align-items: center;">
+          <!-- Description Panel (Left) -->
+          <div class="col-lg-6" data-aos="fade-right" style="flex: 1; min-width: 300px; padding-right: 1.5rem; box-sizing: border-box;">
+            <div class="section-tag" style="margin-bottom: var(--spacing-xs);">
+              <span class="square-bullet"></span>
+              <span class="text-accent" style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Academic Planner</span>
+            </div>
+            <h2 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--primary); margin-bottom: var(--spacing-sm); line-height: 1.2;">Calculate Your Target GPA</h2>
+            <p style="color: var(--slate-600); line-height: 1.6; margin-bottom: var(--spacing-md);">
+              Plan your academic milestones with our real-time grade target estimator. Set your targeted GPA and current semesters to instantly map out the average grade requirements needed for your college admission goals.
+            </p>
+            <div class="accordion-container" style="margin-top: 1.5rem;">
+              <div class="accordion-item" style="border: 1px solid var(--slate-200); border-radius: var(--radius-sm); margin-bottom: 0.5rem; background: var(--white);">
+                <button class="accordion-header" style="background: none; border: none; width: 100%; text-align: left; padding: 1rem; font-weight: 700; color: var(--primary); display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                  <span>How is the target grade calculated?</span>
+                  <svg class="accordion-icon" viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: var(--primary);"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                </button>
+                <div class="accordion-content" style="display: none; padding: 0 1rem 1rem; color: var(--slate-600); font-size: 0.9rem;">
+                  <p>Our simulator calculates the required average GPA of your upcoming courses based on your current cumulative semesters and desired target graduation GPA.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculator Box (Right) -->
+          <div class="col-lg-6" data-aos="fade-left" style="flex: 1; min-width: 300px; box-sizing: border-box;">
+            <div class="gpa-calculator-box">
+              <h3 style="color: var(--white); font-family: var(--font-serif); margin-bottom: 1.5rem; font-size: 1.5rem;">GPA Target Estimator</h3>
+              <div class="gpa-input-group" style="margin-bottom: 1.25rem;">
+                <label>Desired Target GPA: <span id="target-gpa-val" style="color: var(--secondary); font-weight: 700;">3.80</span></label>
+                <input type="range" class="gpa-slider" id="target-gpa-input" min="2.0" max="4.0" step="0.05" value="3.8">
+              </div>
+              <div class="gpa-input-group" style="margin-bottom: 1.25rem;">
+                <label>Completed Semesters: <span id="semesters-val" style="color: var(--secondary); font-weight: 700;">4</span></label>
+                <input type="range" class="gpa-slider" id="semesters-input" min="1" max="7" step="1" value="4">
+              </div>
+              <div class="gpa-input-group" style="margin-bottom: 1.5rem;">
+                <label>Current Cumulative GPA: <span id="current-gpa-val" style="color: var(--secondary); font-weight: 700;">3.40</span></label>
+                <input type="range" class="gpa-slider" id="current-gpa-input" min="2.0" max="4.0" step="0.05" value="3.4">
+              </div>
+
+              <!-- Gauge -->
+              <div style="margin-bottom: 1.5rem;">
+                <label style="font-size: 0.85rem; color: var(--slate-300); margin-bottom: 8px; display: block;">Required Remaining Grade Average Level:</label>
+                <div class="gpa-gauge-container">
+                  <div class="gpa-gauge-indicator" id="gpa-gauge-indicator"></div>
+                </div>
+              </div>
+
+              <!-- Results -->
+              <div class="gpa-result-card">
+                <h4 style="margin: 0 0 0.5rem; color: var(--white); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Estimated Effort Required:</h4>
+                <p style="margin: 0; color: var(--slate-300); font-size: 0.90rem; line-height: 1.4;" id="gpa-result-text">
+                  You need to maintain an average of <strong>4.20</strong> in your remaining semesters.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: FAQ Section -->
     <section class="section-padding reveal reveal-up" style="background-color: var(--slate-50);" id="faq-section">
       <div class="container" style="max-width: 800px;">
         <div class="section-header text-center">
@@ -443,7 +526,7 @@
     <section class="section-padding container reveal reveal-up" id="newsletter-section">
       <div class="glass-card newsletter-card">
         <h2>Subscribe to the Stackly Academy Brief</h2>
-        <p>Receive exclusive quarterly academic newsletters, advanced placement updates, and early access to limited edition language plots directly in your inbox.</p>
+        <p>Receive exclusive quarterly academic newsletters, advanced placement updates, and early access to newly registered prep courses directly in your inbox.</p>
         <form class="newsletter-form" id="home-newsletter-form">
           <input type="email" placeholder="Your Student or Parent Email Address" aria-label="Email Input" required>
           <button type="submit" class="btn btn-primary btn-shimmer">Subscribe Now</button>
@@ -455,7 +538,7 @@
     <section class="premium-cta" id="cta-section">
       <div class="container premium-cta-content reveal reveal-up">
         <h2>Join Stackly Academy Prep Portal</h2>
-        <p>Leverage our elite global student database of elite alumni base and digital lab simulations to showcase your formulations fast and securely.</p>
+        <p>Leverage our global database of elite alumni and digital learning resources to advance your academic credentials fast and securely.</p>
         <a href="login.html" class="btn btn-secondary btn-shimmer">Apply For Admission</a>
       </div>
     </section>
@@ -482,7 +565,7 @@
           <a href="index.html" class="logo" style="display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.4rem; color: #FFFFFF; margin-bottom: 1rem; text-decoration: none;" aria-label="Stackly Home">
             <img class="logo-img" src="images/stackly-logo.webp" alt="Stackly Logo">
           </a>
-          <p style="font-size: 0.9rem; line-height: 1.6; color: var(--slate-400); margin-bottom: 1rem;">Global leader in accredited preparatory college education and technical mentoring store. We bring you the best in preparatory science with accredited curricula, expert instructors, and counselor guidance.</p>
+          <p style="font-size: 0.9rem; line-height: 1.6; color: var(--slate-400); margin-bottom: 1rem;">Global leader in accredited preparatory college education and technical mentoring portal. We bring you the best in preparatory science with accredited curricula, expert instructors, and counselor guidance.</p>
           
           <div class="footer-social-boxes" style="display: flex; gap: 0.5rem;">
             <a href="404.html" class="footer-social-btn" aria-label="Facebook">f</a>
@@ -549,15 +632,119 @@
   <!-- Floating Back to Top Button -->
   <button class="back-to-top-btn" id="back-to-top-btn" aria-label="Back to top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="position: fixed; bottom: 30px; right: 30px; width: 44px; height: 44px; border-radius: 50%; background-color: var(--primary); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 999; box-shadow: var(--shadow-md); transition: var(--transition-fast);">
     <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
-  </button>
-
-  <!-- Scripts -->
+  </  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/pages/home.js"></script>
   <script>
-    // Hydrate Home page properties & agents
+    // Preloader animation
+    (function() {
+      let percent = 0;
+      const fill = document.getElementById('preloader-energy-fill');
+      const text = document.getElementById('preloader-percent');
+      
+      const interval = setInterval(() => {
+        percent += Math.floor(Math.random() * 15) + 5;
+        if (percent >= 100) {
+          percent = 100;
+          clearInterval(interval);
+          document.body.classList.add('loaded');
+        }
+        if (fill) fill.style.width = percent + '%';
+        if (text) text.innerHTML = percent + '%';
+      }, 60);
+    })();
+
     document.addEventListener('DOMContentLoaded', () => {
+      // Initialize AOS
+      if (typeof AOS !== 'undefined') {
+        AOS.init({
+          duration: 800,
+          once: true
+        });
+      }
+
+      // Initialize Swiper
+      if (typeof Swiper !== 'undefined') {
+        new Swiper('.mainHeroSlider', {
+          loop: true,
+          autoplay: {
+            delay: 6000,
+            disableOnInteraction: false,
+          },
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+          },
+          effect: 'fade',
+          fadeEffect: {
+            crossFade: true
+          }
+        });
+      }
+
+      // GPA Target Calculator Logic
+      const targetGpaInput = document.getElementById('target-gpa-input');
+      const semestersInput = document.getElementById('semesters-input');
+      const currentGpaInput = document.getElementById('current-gpa-input');
+      
+      const targetGpaVal = document.getElementById('target-gpa-val');
+      const semestersVal = document.getElementById('semesters-val');
+      const currentGpaVal = document.getElementById('current-gpa-val');
+      
+      const gpaGaugeIndicator = document.getElementById('gpa-gauge-indicator');
+      const gpaResultText = document.getElementById('gpa-result-text');
+
+      function calculateGPA() {
+        const target = parseFloat(targetGpaInput.value);
+        const completed = parseInt(semestersInput.value);
+        const current = parseFloat(currentGpaInput.value);
+        
+        targetGpaVal.innerText = target.toFixed(2);
+        semestersVal.innerText = completed;
+        currentGpaVal.innerText = current.toFixed(2);
+
+        const totalSemesters = 8;
+        const remaining = totalSemesters - completed;
+        
+        // Calculation
+        const totalTargetPoints = target * totalSemesters;
+        const currentPoints = current * completed;
+        const requiredPoints = totalTargetPoints - currentPoints;
+        const requiredGPA = requiredPoints / remaining;
+
+        let resultHTML = '';
+        let gaugePercentage = 0;
+
+        if (requiredGPA > 4.0) {
+          resultHTML = `You need to maintain an average of <strong style="color: #e74c3c;">${requiredGPA.toFixed(2)}</strong> in your remaining semesters. <em>Note: This requires weighted honors or AP courses!</em>`;
+          gaugePercentage = 100;
+        } else if (requiredGPA < 2.0) {
+          resultHTML = `You need to maintain an average of <strong style="color: #2ecc71;">${Math.max(2.0, requiredGPA).toFixed(2)}</strong>. <em>Easily achievable with standard passing effort!</em>`;
+          gaugePercentage = 0;
+        } else {
+          resultHTML = `You need to maintain an average of <strong style="color: var(--secondary);">${requiredGPA.toFixed(2)}</strong> in your remaining ${remaining} semesters to graduate with a ${target.toFixed(2)} GPA.`;
+          gaugePercentage = ((requiredGPA - 2.0) / 2.0) * 100;
+        }
+
+        if (gpaGaugeIndicator) {
+          gpaGaugeIndicator.style.left = Math.min(100, Math.max(0, gaugePercentage)) + '%';
+        }
+        if (gpaResultText) {
+          gpaResultText.innerHTML = resultHTML;
+        }
+      }
+
+      if (targetGpaInput && semestersInput && currentGpaInput) {
+        targetGpaInput.addEventListener('input', calculateGPA);
+        semestersInput.addEventListener('input', calculateGPA);
+        currentGpaInput.addEventListener('input', calculateGPA);
+        calculateGPA(); // Initial run
+      }
+
+      // Hydrate Home page properties & agents
       const grid = document.getElementById('properties-home-grid');
       const agentsGrid = document.getElementById('agents-home-grid');
       const blogsGrid = document.getElementById('blogs-home-grid');
@@ -567,7 +754,6 @@
         grid.innerHTML = '';
         const featured = PROPERTIES.filter(p => p.featured).slice(0, 3);
         featured.forEach(p => {
-          let starsHtml = '★'.repeat(p.beds) + '☆'.repeat(5 - p.beds);
           grid.innerHTML += `
             <div class="glass-card property-card reveal reveal-up reveal-visible">
               <div class="property-card-img-wrapper">
@@ -583,7 +769,7 @@
                 <h3 class="property-card-title">${p.title}</h3>
                 <p class="property-card-address">${p.address}</p>
                 <div class="property-card-footer">
-                  <a href="product-details.html?id=${p.id}" class="btn btn-outline-gold btn-sm btn-shimmer">View Details</a>
+                  <a href="product-details.html?id=${p.id}" class="btn btn-outline btn-sm btn-shimmer" style="border-color: var(--secondary); color: var(--secondary);">View Details</a>
                 </div>
               </div>
             </div>
@@ -599,7 +785,7 @@
             <div class="glass-card property-card reveal reveal-up reveal-visible" style="padding: 0; text-align: center;">
               <div style="overflow: hidden; height: 260px; position: relative;">
                 <img src="${a.image}" alt="${a.name}" style="width: 100%; height: 100%; object-fit: cover; object-position: center top;">
-                <span style="position: absolute; top: 10px; left: 10px; background: rgba(43,27,23,0.85); color: var(--secondary); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">★ ${a.rating}</span>
+                <span style="position: absolute; top: 10px; left: 10px; background: rgba(var(--primary-rgb),0.85); color: var(--secondary); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">★ ${a.rating}</span>
               </div>
               <div style="padding: 1.5rem;">
                 <h4 style="margin-bottom: 2px;">${a.name}</h4>
@@ -614,7 +800,7 @@
                     <h5 style="margin: 0; font-size: 0.95rem;">${a.sold}+ Done</h5>
                   </div>
                 </div>
-                <a href="contact.html" class="btn btn-outline-gold btn-sm" style="width: 100%;">Consult Advisor</a>
+                <a href="contact.html" class="btn btn-outline btn-sm" style="width: 100%; border-color: var(--secondary); color: var(--secondary);">Consult Advisor</a>
               </div>
             </div>
           `;
@@ -635,12 +821,30 @@
                 <span style="font-size: 0.8rem; color: var(--slate-400); margin-bottom: 0.5rem;">${b.date} • By ${b.author}</span>
                 <h4 style="font-size: 1.1rem; line-height: 1.4; margin-bottom: 0.5rem; font-weight: 600;">${b.title}</h4>
                 <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1rem;">${b.summary}</p>
-                <a href="blog.html" class="btn btn-outline-gold btn-sm btn-shimmer" style="margin-top: auto;">Read More</a>
+                <a href="blog.html" class="btn btn-outline btn-sm btn-shimmer" style="margin-top: auto; border-color: var(--secondary); color: var(--secondary);">Read More</a>
               </div>
             </div>
           `;
         });
       }
+
+      // Accordion dropdown toggles
+      const headers = document.querySelectorAll('.accordion-header');
+      headers.forEach(header => {
+        header.addEventListener('click', () => {
+          const content = header.nextElementSibling;
+          const isVisible = content.style.display === 'block';
+          
+          // Close other accordions
+          document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+          document.querySelectorAll('.accordion-icon').forEach(icon => icon.style.transform = 'rotate(0deg)');
+          
+          if (!isVisible) {
+            content.style.display = 'block';
+            header.querySelector('.accordion-icon').style.transform = 'rotate(180deg)';
+          }
+        });
+      });
     });
   </script>
 </body>

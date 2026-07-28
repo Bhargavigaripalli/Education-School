@@ -10,8 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Filter Inputs
   const searchInput = document.getElementById('filter-search');
-  const citySelect = document.getElementById('filter-city'); // Brand
-  const typeSelect = document.getElementById('filter-type'); // Category
   const bedsSelect = document.getElementById('filter-beds'); // Rating
   const priceSlider = document.getElementById('filter-price');
   const priceVal = document.getElementById('price-val');
@@ -25,11 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Catalog State
   let currentFilters = {
     search: '',
-    city: '', // Brand
-    type: '', // Category
+    divisions: [], // Checked divisions array
+    categories: [], // Checked categories array
     beds: '', // Rating
     priceMax: 250,
-    areaMax: 250 // Volume max (credits)
+    areaMax: 250 // Volume max (hours)
   };
   let currentSort = 'featured';
   let viewMode = 'grid'; // 'grid' or 'list'
@@ -39,12 +37,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     
     if (params.has('type')) {
-      currentFilters.type = params.get('type');
-      if (typeSelect) typeSelect.value = currentFilters.type;
+      const type = params.get('type');
+      currentFilters.categories = [type];
+      const checkbox = document.querySelector(`input[name="category"][value="${type}"]`);
+      if (checkbox) checkbox.checked = true;
     }
     if (params.has('brand')) {
-      currentFilters.city = params.get('brand');
-      if (citySelect) citySelect.value = currentFilters.city;
+      const brand = params.get('brand');
+      currentFilters.divisions = [brand];
+      const checkbox = document.querySelector(`input[name="division"][value="${brand}"]`);
+      if (checkbox) checkbox.checked = true;
     }
     if (params.has('concern')) {
       currentFilters.search = params.get('concern');
@@ -144,20 +146,20 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="property-card-features">
             <div class="property-feature-item">
               <span class="stars-display">${starsHtml}</span>
-              <span>(${p.baths})</span>
+              <span>(${p.baths} reviews)</span>
             </div>
             <div class="property-feature-item">
-              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
-              <span>${p.area} credits</span>
+              <svg viewBox="0 0 24 24" style="width:16px; height:16px; fill:var(--secondary);"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
+              <span>${p.area} hours</span>
             </div>
             <div class="property-feature-item">
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <svg viewBox="0 0 24 24" style="width:16px; height:16px; fill:var(--secondary);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
               <span>${p.parking === 1 ? 'AP Certified' : 'Elective'}</span>
             </div>
           </div>
           
           <div class="property-card-footer">
-            <a href="product-details.html?id=${p.id}" class="btn btn-outline-gold btn-sm btn-shimmer view-details-link">View Details</a>
+            <a href="product-details.html?id=${p.id}" class="btn btn-outline btn-sm btn-shimmer view-details-link" style="border-color: var(--secondary); color: var(--secondary);">View Details</a>
           </div>
         </div>
       `;
@@ -218,9 +220,9 @@ document.addEventListener('DOMContentLoaded', () => {
           p.address.toLowerCase().includes(currentFilters.search.toLowerCase()) ||
           p.description.toLowerCase().includes(currentFilters.search.toLowerCase());
 
-        // Dropdown options
-        const matchesCity = currentFilters.city === '' || p.city.toLowerCase() === currentFilters.city.toLowerCase();
-        const matchesType = currentFilters.type === '' || p.type.toLowerCase() === currentFilters.type.toLowerCase();
+        // Checkbox lists (Divisions & Categories)
+        const matchesCity = currentFilters.divisions.length === 0 || currentFilters.divisions.includes(p.city);
+        const matchesType = currentFilters.categories.length === 0 || currentFilters.categories.includes(p.type);
         
         // Rating filter
         let matchesBeds = true;
@@ -259,18 +261,28 @@ document.addEventListener('DOMContentLoaded', () => {
       applyFilters();
     });
   }
-  if (citySelect) {
-    citySelect.addEventListener('change', (e) => {
-      currentFilters.city = e.target.value;
+
+  // Divisions checkbox listeners
+  const divisionCheckboxes = document.querySelectorAll('input[name="division"]');
+  divisionCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      currentFilters.divisions = Array.from(divisionCheckboxes)
+        .filter(c => c.checked)
+        .map(c => c.value);
       applyFilters();
     });
-  }
-  if (typeSelect) {
-    typeSelect.addEventListener('change', (e) => {
-      currentFilters.type = e.target.value;
+  });
+
+  // Categories checkbox listeners
+  const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
+  categoryCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      currentFilters.categories = Array.from(categoryCheckboxes)
+        .filter(c => c.checked)
+        .map(c => c.value);
       applyFilters();
     });
-  }
+  });
   if (bedsSelect) {
     bedsSelect.addEventListener('change', (e) => {
       currentFilters.beds = e.target.value;

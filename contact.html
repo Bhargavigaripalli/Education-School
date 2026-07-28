@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us | Stackly Academy</title>
   <meta name="description" content="Get in touch with our premium scholastic advisors and academic consultation specialists.">
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/about.css">
@@ -57,23 +63,31 @@
 
   <main class="container section-padding">
     <!-- SECTION 1: HQ Grid (Mirrors About Story Layout) -->
-    <section class="about-story-grid reveal reveal-up" style="margin-bottom: var(--spacing-xxl);">
-      <div class="about-story-img-wrapper">
-        <img class="about-story-img" src="images/campus-hero_11zon.webp" alt="Corporate Headquarters Building" loading="lazy">
-        <div class="about-story-badge glass-card-dark">
-          <h3>24/7</h3>
-          <p>Student Helpdesk</p>
+    <section class="about-story-grid reveal reveal-up" style="margin-bottom: var(--spacing-xxl); display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center;">
+      <!-- Collage Grid (Left) -->
+      <div class="about-collage-container" data-aos="fade-right" style="width: 100%;">
+        <div class="about-collage-grid" style="border: 2px solid var(--secondary); padding: 1rem; border-radius: var(--radius-lg); background: rgba(255,255,255,0.01); position: relative;">
+          <img class="about-collage-top" src="images/campus-hero_11zon.webp" alt="Corporate Headquarters Building" loading="lazy">
+          <img class="about-collage-bl" src="images/courses/physics_11zon.webp" alt="Physics Class" loading="lazy">
+          <img class="about-collage-br" src="images/courses/creative-writing_11zon.webp" alt="Literature & Creative Writing" loading="lazy">
+          <div class="about-story-badge glass-card-dark" style="position: absolute; bottom: 20px; right: 20px; z-index: 10;">
+            <h3>24/7</h3>
+            <p>Student Helpdesk</p>
+          </div>
         </div>
       </div>
       
-      <div class="about-story-content">
-        <span class="section-subtitle">Admissions Desk</span>
-        <h2 style="margin-bottom: var(--spacing-md); font-family: var(--font-serif);">Our Academic HQ</h2>
-        <p>Located in the heart of Gachibowli, our headquarters serves as the administrative core of Stackly Academy. Students can visit us for curriculum guidance, private academic advising sessions, or college prep seminars.</p>
-        <blockquote>
+      <div class="about-story-content" data-aos="fade-left">
+        <div class="section-tag" style="margin-bottom: var(--spacing-xs);">
+          <span class="square-bullet"></span>
+          <span class="text-accent" style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Admissions Desk</span>
+        </div>
+        <h2 style="margin-bottom: var(--spacing-md); font-family: var(--font-serif); font-size: 2.2rem; line-height: 1.2; color: var(--primary);">Our Academic HQ</h2>
+        <p style="color: var(--slate-600); line-height: 1.6; margin-bottom: 1.5rem;">Located in the heart of Gachibowli, our headquarters serves as the administrative core of Stackly Academy. Students can visit us for curriculum guidance, private academic advising sessions, or college prep seminars.</p>
+        <blockquote style="font-family: var(--font-serif); font-size: 1.15rem; font-style: italic; color: var(--secondary); border-left: 3px solid var(--secondary); padding-left: 1.5rem; margin: 1.5rem 0;">
           "We coordinate advanced learning consultations, safeguarding your academic progress."
         </blockquote>
-        <p>Gachibowli Financial Hub, Hyderabad - 500032. Schedule an in-person session at our Gachibowli campus, or request a secure virtual meeting with our admissions board.</p>
+        <p style="color: var(--slate-600); line-height: 1.6;">Gachibowli Financial Hub, Hyderabad - 500032. Schedule an in-person session at our Gachibowli campus, or request a secure virtual meeting with our admissions board.</p>
       </div>
     </section>
 
@@ -173,7 +187,7 @@
 
           <div class="form-group">
             <label class="form-label" for="gen-msg">How can we assist you?</label>
-            <textarea class="form-control" id="gen-msg" rows="4" placeholder="Briefly describe what product categories or scholastic concerns you seek guidance on..." required></textarea>
+            <textarea class="form-control" id="gen-msg" rows="4" placeholder="Briefly describe what course categories or scholastic concerns you seek guidance on..." required></textarea>
           </div>
 
           <button type="submit" class="btn btn-primary btn-shimmer" style="width: 100%;">Submit Inquiry</button>
@@ -221,32 +235,32 @@
       
       <div class="grid awards-grid">
         <div class="glass-card award-card" style="padding: 1.5rem; text-align: center;">
-          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
-            <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--primary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(16,185,129,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+            <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--secondary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           </div>
           <h4>Hyderabad Suite</h4>
           <p>Financial District, Gachibowli</p>
         </div>
 
         <div class="glass-card award-card" style="padding: 1.5rem; text-align: center;">
-          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
-            <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--primary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(16,185,129,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+            <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--secondary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           </div>
           <h4>Mumbai Boutique</h4>
           <p>Worli Seaface Capital Towers</p>
         </div>
 
         <div class="glass-card award-card" style="padding: 1.5rem; text-align: center;">
-          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
-            <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--primary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(16,185,129,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+            <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--secondary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           </div>
           <h4>Bengaluru Studio</h4>
           <p>Indiranagar Metro Boulevard</p>
         </div>
 
         <div class="glass-card award-card" style="padding: 1.5rem; text-align: center;">
-          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
-            <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--primary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(16,185,129,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+            <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--secondary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           </div>
           <h4>Delhi NCR Lounge</h4>
           <p>Chhatarpur Gated Enclave</p>
@@ -335,10 +349,17 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      if (typeof AOS !== 'undefined') {
+        AOS.init({
+          duration: 800,
+          once: true
+        });
+      }
       // Input sanitization: Allow only alphabets and spaces, max 16 chars
       const genName = document.getElementById('gen-name');
       const busCompany = document.getElementById('bus-company');

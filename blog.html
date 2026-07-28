@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>academic Journal & Insights | Stackly Academy</title>
-  <meta name="description" content="Read expert scholastic advice, academic routine guides, humanities tips, and organic ingredient breakdowns from Stackly Academy advisors.">
+  <meta name="description" content="Read expert scholastic advice, study planning guides, humanities tips, and advanced placement calendar updates from Stackly Academy advisors.">
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/blog.css">
@@ -51,7 +57,7 @@
       <div class="container relative" style="z-index: 2;">
         <span class="section-subtitle">Stackly Academy Intelligence</span>
         <h1 style="color: var(--white); font-family: var(--font-serif); font-size: 2.8rem; margin-bottom: var(--spacing-xs);">Stackly Academy Journal</h1>
-        <p style="color: var(--slate-300);">Explore scientific scholastic routines, humanities tutorials, and organic ingredient breakdowns.</p>
+        <p style="color: var(--slate-300);">Explore scientific scholastic routines, preparatory college tutorials, and advisor tips.</p>
       </div>
     </section>
 
@@ -91,21 +97,26 @@
         <aside class="blog-sidebar">
           <div class="glass-card blog-sidebar-widget" style="padding: 1.5rem; margin-bottom: 1.5rem;">
             <h3 style="font-size: 1.15rem; margin-bottom: 1rem;">Search News</h3>
-            <form class="blog-search-form" onsubmit="event.preventDefault(); window.location.href='404.html'" style="display: flex;">
-              <input type="text" placeholder="Search keywords..." required style="flex-grow: 1; padding: 0.5rem; border: 1px solid var(--slate-300); border-radius: var(--radius-md) 0 0 var(--radius-md);">
-              <button type="submit" aria-label="Search Submit" style="padding: 0.5rem; background: var(--secondary); border: none; border-radius: 0 var(--radius-md) var(--radius-md) 0; cursor: pointer;">
+            <div class="blog-search-form" style="display: flex;">
+              <input type="text" id="blog-search-input" placeholder="Search keywords..." style="flex-grow: 1; padding: 0.5rem; border: 1px solid var(--slate-300); border-radius: var(--radius-md) 0 0 var(--radius-md);">
+              <button type="button" id="blog-search-btn" aria-label="Search Submit" style="padding: 0.5rem; background: var(--secondary); border: none; border-radius: 0 var(--radius-md) var(--radius-md) 0; cursor: pointer;">
                 <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: var(--primary);"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
               </button>
-            </form>
+            </div>
           </div>
 
           <div class="glass-card blog-sidebar-widget" style="padding: 1.5rem;">
             <h3 style="font-size: 1.15rem; margin-bottom: 1rem;">Blog Categories</h3>
-            <div class="blog-categories-list" style="display: flex; flex-direction: column; gap: 0.5rem; cursor: pointer;">
-              <div class="blog-category-item active" style="color: var(--secondary); font-weight: 600;">All Insights</div>
-              <div class="blog-category-item" onclick="window.location.href='404.html'" style="color: var(--slate-600);">Science & Tech Science</div>
-              <div class="blog-category-item" onclick="window.location.href='404.html'" style="color: var(--slate-600);">Arts & Humanities Artistry</div>
-              <div class="blog-category-item" onclick="window.location.href='404.html'" style="color: var(--slate-600);">Business & Management Wellness</div>
+            <div class="blog-categories-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <label class="filter-option" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--slate-700); font-size: 0.9rem;">
+                <input type="checkbox" name="blog-category" value="Science & Tech" style="width: 16px; height: 16px; accent-color: var(--secondary);"> Science & Tech
+              </label>
+              <label class="filter-option" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--slate-700); font-size: 0.9rem;">
+                <input type="checkbox" name="blog-category" value="Arts & Humanities" style="width: 16px; height: 16px; accent-color: var(--secondary);"> Arts & Humanities
+              </label>
+              <label class="filter-option" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--slate-700); font-size: 0.9rem;">
+                <input type="checkbox" name="blog-category" value="Business & Management" style="width: 16px; height: 16px; accent-color: var(--secondary);"> Business & Management
+              </label>
             </div>
           </div>
         </aside>
@@ -225,14 +236,54 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      if (typeof AOS !== 'undefined') {
+        AOS.init({
+          duration: 800,
+          once: true
+        });
+      }
+
       const blogsGrid = document.getElementById('blogs-grid');
-      if (blogsGrid) {
+      const searchInput = document.getElementById('blog-search-input');
+      const searchBtn = document.getElementById('blog-search-btn');
+      const categoryCheckboxes = document.querySelectorAll('input[name="blog-category"]');
+
+      let currentSearch = '';
+      let selectedCategories = [];
+
+      function renderBlogs() {
+        if (!blogsGrid) return;
         blogsGrid.innerHTML = '';
-        BLOGS.forEach(b => {
+
+        const filteredBlogs = BLOGS.filter(b => {
+          const matchesSearch = currentSearch === '' || 
+            b.title.toLowerCase().includes(currentSearch.toLowerCase()) ||
+            b.summary.toLowerCase().includes(currentSearch.toLowerCase()) ||
+            b.author.toLowerCase().includes(currentSearch.toLowerCase());
+
+          const matchesCategory = selectedCategories.length === 0 || 
+            selectedCategories.includes(b.category);
+
+          return matchesSearch && matchesCategory;
+        });
+
+        if (filteredBlogs.length === 0) {
+          blogsGrid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--slate-500);">
+              <svg viewBox="0 0 24 24" style="width: 48px; height: 48px; fill: currentColor; margin-bottom: 1rem;"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <h4>No Articles Found</h4>
+              <p>Try clearing your search keyword or selected categories.</p>
+            </div>
+          `;
+          return;
+        }
+
+        filteredBlogs.forEach(b => {
           blogsGrid.innerHTML += `
             <div class="glass-card property-card blog-card reveal reveal-up reveal-visible">
               <div class="blog-card-img-box" style="height: 180px; overflow: hidden; position: relative;">
@@ -255,6 +306,31 @@
           `;
         });
       }
+
+      // Listeners
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          currentSearch = e.target.value;
+          renderBlogs();
+        });
+      }
+      if (searchBtn && searchInput) {
+        searchBtn.addEventListener('click', () => {
+          currentSearch = searchInput.value;
+          renderBlogs();
+        });
+      }
+
+      categoryCheckboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          selectedCategories = Array.from(categoryCheckboxes)
+            .filter(c => c.checked)
+            .map(c => c.value);
+          renderBlogs();
+        });
+      });
+
+      renderBlogs(); // Initial render
     });
   </script>
 </body>

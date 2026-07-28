@@ -58,7 +58,7 @@
   width: 50px;
   height: 50px;
   border-radius: var(--radius-md);
-  background-color: rgba(200, 155, 60, 0.1);
+  background-color: rgba(var(--secondary-rgb), 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -253,7 +253,7 @@
   transition: var(--transition-normal);
 }
 .award-card:hover .award-icon-box svg {
-  fill: var(--primary);
+  fill: var(--white);
 }
 .award-card h4 {
   margin-bottom: var(--spacing-xs);

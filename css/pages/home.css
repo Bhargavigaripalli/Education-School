@@ -39,9 +39,9 @@
   height: 100%;
   background: radial-gradient(
     circle at center,
-    rgba(212, 175, 55, 0.12) 0%,
-    rgba(43, 27, 23, 0.8) 60%,
-    rgba(43, 27, 23, 0.95) 100%
+    rgba(var(--secondary-rgb), 0.12) 0%,
+    rgba(var(--primary-rgb), 0.8) 60%,
+    rgba(var(--primary-rgb), 0.95) 100%
   );
   z-index: 1;
 }
@@ -98,7 +98,7 @@
   border-radius: 120px 24px 120px 24px;
   overflow: hidden;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), var(--shadow-glow);
-  border: 2px solid rgba(217, 167, 74, 0.3);
+  border: 2px solid rgba(var(--secondary-rgb), 0.3);
   will-change: transform;
 }
 .hero-media-frame {
@@ -196,7 +196,7 @@
   align-items: center;
   gap: 0.85rem;
   z-index: 4;
-  background: rgba(11, 30, 54, 0.92) !important;
+  background: rgba(var(--primary-rgb), 0.92) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
@@ -216,7 +216,7 @@
   width: 22px;
   height: 22px;
   fill: var(--secondary);
-  background: rgba(217, 167, 74, 0.18);
+  background: rgba(var(--secondary-rgb), 0.18);
   padding: 6px;
   border-radius: 50%;
   box-sizing: content-box;
@@ -655,7 +655,7 @@
   right: 0;
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, rgba(200, 155, 60, 0.04) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--secondary-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
 }
 .premium-cta-content {

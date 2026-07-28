@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | Stackly Academy</title>
   <meta name="description" content="Learn about our company story, leadership, and our journey in representing pure premium academic and clinical scholastic.">
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/about.css">
@@ -56,23 +62,31 @@
 
   <main class="container section-padding">
     <!-- Company Story -->
-    <section class="about-story-grid reveal reveal-up" style="margin-bottom: var(--spacing-xxl);">
-      <div class="about-story-img-wrapper">
-        <img class="about-story-img" src="images/student-learning_11zon.webp" alt="premium Gel Cream" loading="lazy">
-        <div class="about-story-badge glass-card-dark">
-          <h3>15+</h3>
-          <p>Years of Legacy</p>
+    <section class="about-story-grid reveal reveal-up" style="margin-bottom: var(--spacing-xxl); display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center;">
+      <!-- Collage Grid (Left) -->
+      <div class="about-collage-container" data-aos="fade-right" style="width: 100%;">
+        <div class="about-collage-grid" style="border: 2px solid var(--secondary); padding: 1rem; border-radius: var(--radius-lg); background: rgba(255,255,255,0.01); position: relative;">
+          <img class="about-collage-top" src="images/student-learning_11zon.webp" alt="College Prep Students" loading="lazy">
+          <img class="about-collage-bl" src="images/courses/physics_11zon.webp" alt="Physics Class" loading="lazy">
+          <img class="about-collage-br" src="images/courses/creative-writing_11zon.webp" alt="Literature & Creative Writing" loading="lazy">
+          <div class="about-story-badge glass-card-dark" style="position: absolute; bottom: 20px; right: 20px; z-index: 10;">
+            <h3>15+</h3>
+            <p>Years of Legacy</p>
+          </div>
         </div>
       </div>
       
-      <div class="about-story-content">
-        <span class="section-subtitle">Our Heritage</span>
-        <h2 style="margin-bottom: var(--spacing-md); font-family: var(--font-serif);">The Story of Stackly Academy</h2>
-        <p>Founded in 2011, Stackly Academy was established with a singular vision: to refine the premium academic acquisition journey. We identified a gap in high-end scholastic consultancy where course credentials, certified deans oversight, and absolute curriculum transparency were often secondary.</p>
-        <blockquote>
+      <div class="about-story-content" data-aos="fade-left">
+        <div class="section-tag" style="margin-bottom: var(--spacing-xs);">
+          <span class="square-bullet"></span>
+          <span class="text-accent" style="color: var(--secondary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Our Heritage</span>
+        </div>
+        <h2 style="margin-bottom: var(--spacing-md); font-family: var(--font-serif); font-size: 2.2rem; line-height: 1.2; color: var(--primary);">The Story of Stackly Academy</h2>
+        <p style="color: var(--slate-600); line-height: 1.6; margin-bottom: 1.5rem;">Founded in 2011, Stackly Academy was established with a singular vision: to refine the premium academic acquisition journey. We identified a gap in high-end scholastic consultancy where course credentials, certified deans oversight, and absolute curriculum transparency were often secondary.</p>
+        <blockquote style="font-family: var(--font-serif); font-size: 1.15rem; font-style: italic; color: var(--secondary); border-left: 3px solid var(--secondary); padding-left: 1.5rem; margin: 1.5rem 0;">
           "We represent masterpieces of course design, serving as curators of premium preparatory education."
         </blockquote>
-        <p>Today, we consult for AP physics curriculum, college-level calculus workshops, and humanities study paths globally, ensuring our students receive 100% accredited education with clear certified guidelines at every stage.</p>
+        <p style="color: var(--slate-600); line-height: 1.6;">Today, we consult for AP physics curriculum, college-level calculus workshops, and humanities study paths globally, ensuring our students receive 100% accredited education with clear certified guidelines at every stage.</p>
       </div>
     </section>
 
@@ -193,7 +207,7 @@
       
       <div class="grid awards-grid">
         <div class="glass-card award-card" style="padding: 1.5rem; text-align: center;">
-          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(var(--secondary-rgb),0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
             <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--secondary);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
           </div>
           <h4>Best Preparatory Academy</h4>
@@ -201,7 +215,7 @@
         </div>
 
         <div class="glass-card award-card" style="padding: 1.5rem; text-align: center;">
-          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(var(--secondary-rgb),0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
             <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--secondary);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
           </div>
           <h4>Curriculum Design</h4>
@@ -209,7 +223,7 @@
         </div>
 
         <div class="glass-card award-card" style="padding: 1.5rem; text-align: center;">
-          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(var(--secondary-rgb),0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
             <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--secondary);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
           </div>
           <h4>Academic Tech Innovation</h4>
@@ -217,7 +231,7 @@
         </div>
 
         <div class="glass-card award-card" style="padding: 1.5rem; text-align: center;">
-          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+          <div class="award-icon-box" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(var(--secondary-rgb),0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
             <svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: var(--secondary);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
           </div>
           <h4>Educator of the Year</h4>
@@ -307,7 +321,18 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof AOS !== 'undefined') {
+        AOS.init({
+          duration: 800,
+          once: true
+        });
+      }
+    });
+  </script>
 </body>
 </html>
