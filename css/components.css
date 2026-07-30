@@ -259,7 +259,8 @@
 }
 
 .property-card-footer {
-  margin-top: var(--spacing-md);
+  margin-top: auto;
+  padding-top: var(--spacing-md);
   display: flex;
   justify-content: center;
   align-items: center;

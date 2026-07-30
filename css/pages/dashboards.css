@@ -30,7 +30,7 @@
   display: block;
 }
 .sidebar-header .logo-img {
-  max-height: 32px;
+  max-height: 40px;
 }
 
 .sidebar-menu {
@@ -128,7 +128,7 @@
   box-sizing: border-box;
 }
 .dashboard-mobile-bar .logo-img {
-  max-height: 28px;
+  max-height: 36px;
 }
 
 .sidebar-toggle-btn {
